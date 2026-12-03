@@ -1,0 +1,38 @@
+#include <iostream>
+#include <cstring>
+
+int main()
+{
+   std::setlocale(LC_ALL, "russian");
+   const int SIZE{ 100 };
+   char c_str[SIZE];
+   char c_out[SIZE];
+
+   int IsGetting{ 0 };
+   int j{0};
+   std::cin.getline(c_str, SIZE);
+   
+   int len = strlen(c_str);
+
+   for (int i{ 0 }; i < len; i++) {
+       if(std::isspace(static_cast<unsigned char>(c_str[i]))){
+           IsGetting++;
+           if (IsGetting <= 1){
+              c_out[j]=c_str[i];
+              j++;
+           }
+       }
+       else{
+           IsGetting=0;
+           c_out[j]=c_str[i];
+           j++;
+       }
+   }
+   c_out[j]='\0';
+
+   len = strlen(c_out);
+   for (int i{ 0 }; i < len; i++) {
+       std::cout << c_out[i];
+   }
+   return 0;
+}
