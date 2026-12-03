@@ -1,0 +1,31 @@
+#include <iostream>
+
+
+int main()
+{
+   std::setlocale(LC_ALL, "russian");
+    
+   const int SIZE{ 100 };
+   char c_str[SIZE];
+   int Ifchar{ 0 };
+   int Ifdigit{ 0 };
+   int Ifspace{ 0 };
+   
+   std::cin.getline(c_str, SIZE);
+
+   for (int i{ 0 }; i < SIZE; i++) {
+       if (c_str[i] != '\0') {
+           if (std::isalpha(static_cast<unsigned char>(c_str[i])))
+               Ifchar++;
+           else if (std::isdigit(c_str[i]))
+               Ifdigit++;
+           else if (std::isspace(c_str[i]))
+               Ifspace++;
+       }
+       else
+           break;
+   }
+   std::cout << "\n В тексте столько букв: " << Ifchar << "\n В тексте столько цифр: " << Ifdigit << "\n В тексте столько пробелов: " << Ifspace;
+
+
+}
