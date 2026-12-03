@@ -1,0 +1,35 @@
+#include <iostream>
+#include <windows.h>
+ 
+int main()
+{
+    SetConsoleCP(1251);       
+    SetConsoleOutputCP(1251); 
+    std::setlocale(LC_ALL, "Russian");
+    const int SIZE{ 200 };
+    char c_str[SIZE];
+    std::cin.getline(c_str, SIZE);
+    
+    int l{ 0 };
+    int r = strlen(c_str)-1;
+    int ispol{ 1 };
+    
+
+    while (l<r) {
+        while ((l < r) && (std::isalpha(static_cast<unsigned char>(c_str[l])) == 0))
+            l++;
+        while ((l < r) && (std::isalpha(static_cast<unsigned char>(c_str[r])) == 0)) {
+            r--;
+        }
+        if (std::tolower(static_cast<unsigned char>(c_str[l])) != std::tolower(static_cast<unsigned char>(c_str[r]))) {
+            ispol = 0;
+            break;
+        }
+        l++;
+        r--;
+    }
+    if (ispol == 1)
+        std::cout << "\nСтрока является палиндром";
+    else
+        std::cout << "\nСтрока не является палиндром";
+}
