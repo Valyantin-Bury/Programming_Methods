@@ -1,0 +1,39 @@
+#include <iostream>
+#include <cstring>
+
+int main()
+{
+   std::setlocale(LC_ALL, "Russian");
+    
+   const int SIZE{ 200 };
+   char c_str[SIZE];
+    
+   std::cin.getline(c_str, SIZE);
+   
+   int len = strlen(c_str);
+
+   int counter{ 0 };
+   int IsSpace{ 1 };
+
+   for (int i{ 0 }; i < len; i++) {
+       if (IsSpace >= 1){
+           if (std::isspace(static_cast<unsigned char>(c_str[i]))) {
+               IsSpace++;
+           }
+           else{
+               IsSpace=0;
+               counter++;
+           }
+       }
+       else{
+           if (std::isspace(static_cast<unsigned char>(c_str[i]))) {
+               IsSpace++;
+           }
+       }
+   }
+
+   if (counter != 0)
+       std::cout << "\nВ данной строке столько слов: "<<counter;
+   else
+       std::cout << "\nСтрока не содержит слов";
+}
