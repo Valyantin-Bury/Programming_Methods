@@ -1,0 +1,67 @@
+#include <iostream>
+#include <cstring>
+#include <windows.h>
+#include <cctype>
+
+int main()
+{
+   SetConsoleCP(1251);
+   SetConsoleOutputCP(1251);
+   std::setlocale(LC_ALL, "Russian");
+   const int SIZE{ 200 };
+   char c_str[SIZE];
+    
+   int len{0};
+   int counter{ 0 };
+   int IsWord{ 0 };
+   int LenOfWord{-1};
+
+    std::cout << "\nЗадайте длину для слова: ";
+    std::cin >> LenOfWord;
+    
+    std::cin.ignore(1000, '\n'); 
+    
+    std::cout << "Введите текст:\n";
+    std::cin.getline(c_str, SIZE);
+
+   
+   while (true) {
+       len = strlen(c_str);
+       if (len < 1) {
+           break;
+       }
+       else {
+           for (int i{ 0 }; i <= len; i++) {
+               if (IsWord == 0){
+                   if (std::isspace(static_cast<unsigned char>(c_str[i]))) {
+                       IsWord = 0;
+                   }
+                   else{
+                           IsWord++;
+                   }
+               }
+               else{
+                    if(std::isspace(static_cast<unsigned char>(c_str[i]))||len == i) {
+                        if(LenOfWord==IsWord){
+                           counter++;
+                        }
+                    IsWord = 0;
+                    }
+                   else{
+                       IsWord++;
+                   }
+               }
+   
+           }
+       }
+       IsWord = 0;
+       std::cin.getline(c_str, SIZE);
+   }  
+       if (counter != 0)
+           std::cout << "\nВ данном тексте столько слов: "<<counter<< " с данной длиной слова: "<<LenOfWord;
+       else
+           std::cout << "\nТекст не содержит слов";
+
+
+       return 0;
+}
