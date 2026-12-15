@@ -1,0 +1,54 @@
+#include <iostream>
+#include <cstring>
+#include <cctype>
+#include <windows.h>
+
+void compareWords() {
+    const int SIZE{ 200 };
+
+    char c_str1[SIZE];
+    char c_str2[SIZE];
+
+    std::cin.getline(c_str1, SIZE);
+    std::cin.getline(c_str2, SIZE);
+
+    for (int i{ 0 }; i < SIZE; i++) {
+        if (c_str1[i] == '\0' && c_str2[i] == '\0') {
+            std::cout << "\nСтроки равны\n";
+            break;
+        }
+        else {
+            if (c_str1[i] != '\0' && c_str2[i] != '\0') { 
+                unsigned char ch1 = static_cast<unsigned char>(c_str1[i]);
+                unsigned char ch2 = static_cast<unsigned char>(c_str2[i]);
+
+                if (ch1 > ch2) {
+                    std::cout << "\n1 строка больше 2\n";
+                    break;
+                }
+                else if (ch1 < ch2) {
+                    std::cout << "\n2 строка больше 1\n";
+                    break;
+                }
+            }
+            else if (c_str1[i] != '\0' || c_str2[i] != '\0') {
+                if (c_str1[i] != '\0' && c_str2[i] == '\0')
+                    std::cout << "\n1 строка больше 2\n";
+                else if (c_str2[i] != '\0' && c_str1[i] == '\0')
+                    std::cout << "\n2 строка больше 1\n";
+                break;
+            }
+        }
+    }
+}
+
+int main()
+{
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    std::setlocale(LC_ALL, "Russian");
+
+    compareWords();
+
+    return 0;
+}
