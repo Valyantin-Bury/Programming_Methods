@@ -1,0 +1,23 @@
+#include <iostream>
+#include <bitset>
+
+typedef unsigned int u_int;
+typedef unsigned int u_int32;
+
+std::bitset<32> b6;
+
+void printBitset(std::bitset<32> a, int n) {
+    std::cout << (a<<n) << " ";
+};
+
+
+int main() {
+    u_int b6(0b0000'0001);
+    u_int n;
+    std::cin >> n;
+    while (n<1) {
+        std::cout << "Введите число больше 0: ";
+        std::cin >> n;
+    }
+    printBitset(b6, n);
+}
