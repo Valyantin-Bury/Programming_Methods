@@ -1,0 +1,482 @@
+> Valyantin Bury, [16 дек. 2026 г., 15:45:31]:
+#include <iostream>
+#include <windows.h>
+
+
+// Задание 1 
+
+//enum WeekDay { Monday=1, Tuesday=2, Wednesday=3, Thursday=4, Friday=5, Saturday=6, Sunday=7};
+//enum class State {Steady, Running, Siting};
+
+//
+// 
+//
+//не сделал! 
+// 
+// 
+// 
+// Задать тип перечисляемых переменных  с днями недели
+// week day
+// moneday
+// tuesday...
+//функция Is weekend которая возвращает true если выходной и false если будний день
+//Передаём в качестве аргументов/параметров Color а дальше реализация
+///надо менять c
+
+//bool IsWeekend(int arg) {
+//    std::cout << arg;
+//    if (arg == 6 || arg == 7) {//Или через %==0 но я не уверен так ли надо
+//        std::cout << "\nIt`s weekend \n";
+//        return true;
+//    }
+//    else
+//    {
+//        std::cout << "\nIt`s not weekend \n";
+//        return false;
+//    }
+//}
+
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+    
+    //const int SIZE{ 200 };
+    //int Mass[200] = {0};
+    //char c_str[SIZE];
+    
+    //WeekDay c{ Tuesday };
+
+    //std::cin.getline(c_str, SIZE);
+
+    //switch (c)
+    //{
+    //case Monday:
+    //    IsWeekend(Monday);
+    //    break;
+    //case Tuesday:
+    //    IsWeekend(Tuesday);
+    //    break;
+    //case Wednesday:
+    //    IsWeekend(Wednesday);
+    //    break;
+    //case Thursday:
+    //    IsWeekend(Thursday);
+    //    break;
+    //case Friday:
+    //    IsWeekend(Friday);
+    //    break;
+    //case Saturday:
+    //    IsWeekend(Saturday);
+    //    break;
+    //case Sunday:
+    //    IsWeekend(Sunday);
+    //    break;
+    //default:
+    //    break;
+    //}
+
+//    State s{State::Steady};
+
+    //switch (s)
+    //{
+    //case State::Steady:
+    //    std::cout << "\n" << Monday << '\n';
+    //    break;
+    //case State::Running:
+    //    std::cout << "\n" << Tuesday << '\n';
+    //    break;
+    //case State::Siting:
+    //    std::cout << "\n" << Friday << '\n';
+    //    break;
+    //default:
+    //    break;
+    //}
+    //
+//}
+//Конец задания 1
+
+// Задание 2
+//написать функцию которая меняет координаты x,y в зависимости от указанного направления a w s d
+//не сделал не используем WeekDay//  в условиях не a w s d а  Up down left right
+//enum WeekDays { Up = 'Up', Down = 'Down', Left = 'Left', Right = 'Right' };
+//int& Locator(int arg,int& x,int& y) {
+//    switch (arg)
+//    {
+//    case Up:
+//        return ++y;
+//    case Down:
+//        return --y;
+//    case Right:
+//        return ++x;
+//    case Left:
+//        return --x;
+//    default:
+//        return x;
+//    }
+//}
+//
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//
+//    const int SIZE{ 200 };
+//    int Mass[200] = { 0 };
+//    char c_str;
+//    int x = 0;
+//    int y = 0;
+//
+//
+//    std::cout << "\n Введите a/w/s/d \n";
+//
+//    std::cin >> c_str;
+//    std::cout << "\n" << x << " " << y << '\n';
+//    
+//    WeekDays weekday = c_str;
+//    Locator(weekday, x, y);
+//    
+//    std::cout << "\n" << x << " " << y << '\n';
+//
+//}
+//Конец задания 2
+
+// Задание 3
+//Пользователь вводит число от 1-4 программа должна преобразовать это в число в переменную типа Seasons (Winter=1 ... Autumn) И проверить что преобразование прошло правильно с помощью вывода через switch.
+// int n;
+// Statick_cast <Seasons>(n)
+//не сделал не используем WeekDay
+//enum Seasons { Winter=1, Spring, Summer, Autumn};
+//void Translator(Seasons n) {
+//    switch (n)
+//    {
+//    case Winter:
+//        std::cout << "\n" << "Winter" << "\n";
+//        break;
+//    case Spring:
+//        std::cout << "\n" << "Spring" << "\n";
+//        break;
+//    case Summer:
+//        std::cout << "\n" << "Summer" << "\n";
+//        break;
+//    case Autumn:
+//        std::cout << "\n" << "Autumn" << "\n";
+//        break;
+//    default:
+//        std::cout << "\n" << "Other" << "\n";
+//        break;
+//    }
+//}
+//
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//
+//    const int SIZE{ 200 };
+//    int Mass[200] = { 0 };
+//    int n;
+//
+
+> Valyantin Bury, [16 дек. 2026 г., 15:45:32]:
+int x = 0;
+//    int y = 0;
+//
+//    std::cout << "Введите число от 1 до 4\n\n";
+//
+//    std::cin >> n;
+//    Seasons season = static_cast<Seasons>(n);
+//    Translator(season);
+//
+//}
+//Конец задания 3
+
+//// Задание 3
+//// 
+////  Турникет находиться в 2 состояних: открыт, закрыт
+////  Есть 2 возможных события:Бросили монетку coin и попытались пройти push 
+////
+////  Написать функцию которая обрабатывает возможные ситуации
+////  И меняет состояние турнекета 
+//// 
+//// Возможные ситуации:
+//// Бросили монетку, закрыли турнекет
+//// Бросили монетку переход в состояние unlock
+//// Вывести сообщение:Оплата принята(Соответсвующее сообщение сами)
+//// 
+//// Когда закрыто и попытались пройти:
+//// Состояние не меняется и вывести соответсвующее сообщение
+//// 
+//// Unlocked + push 
+//// Переход в Locked
+//// Вывести сообщение пассажир прошёл 
+//// 
+//// Unlocked + coin: остаётся открытым
+//// Вывести:Уже оплачено, возвращаем монетку 
+//// Проверить работу функции которая обрабатывает состояние на массиве событий 
+//// 
+//// Турнекет может находиться в двух состояниях(Locked,Unlocked)
+////Также есть 2 возможных сценария (coin,push).Написать функцию которая обрабатывает возможные ситуации и меняет состояние турикета.
+//// Locked + Coin -> Переход в Unlocked.Вывести соответств сообщение.
+//// // Locked + push -> Переход в Locke.Вывести соответств сообщение.
+//// // Unlocked + Coin -> Переход в Unlocked.Вывести соответств сообщение.
+//// // Unlocked + Push -> Переход в Locked.Вывести соответств сообщение.
+//// Проверить работу функции на массиве событий
+//// 
+//// 
+//// //не сделал не используем WeekDay
+//enum Payment { P='Paid', U='Unpaid'};
+//enum Statick { L='Locked', U='Unlocked'};
+//
+//int Action(Statick s, Payment p) {
+//    switch (s)
+//    {
+//    case Locked:
+//        if (p == 1) {
+//            std::cout << "\n" << "Оплата прошла, проходите." << "\n";
+//            return Unlocked;
+//        }
+//        else if (p == 2) {
+//            std::cout << "\n" << "Оплатите, прежде чем зайти." << "\n";
+//            return Locked;
+//        }
+//        else {
+//            std::cout << "\n" << "Other" << "\n";
+//        }
+//        break;
+//    case Unlocked:
+//        if (p == 1) {
+//            std::cout << "\n" << "Оплата уже была произведена." << "\n";
+//            return Unlocked;
+//        }
+//        else if (p == 2) {
+//            std::cout << "\n" << "Проходите." << "\n";
+//            return Locked;
+//        }
+//        else {
+//            std::cout << "\n" << "Other" << "\n";
+//        }
+//        break;
+//    default:
+//        std::cout << "\n" << "Other" << "\n";
+//        break;
+//    }
+//}
+//
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//
+//    const int SIZE{ 200 };
+//    int Mass[200] = { 0 };
+//    char c;
+//
+//    std::cout << "Введите P(Paid) или U(Unpaid)\n\n";
+//
+//    std::cin>>c;
+//    Payment payment = c;
+//
+//    std::cout << "Введите L(Locked) или U(Unlocked)\n\n";
+//    std::cin >> c; 
+//    Statick statick = c;
+//
+//
+//    Action(statick,payment);
+//    //Не доделал надо доделать.
+//    // Подумать над тем как использовать слова.
+//}
+//Конец задания 3
+
+> Valyantin Bury, [16 дек. 2026 г., 15:45:45]:
+// Задание 4
+//Камень,ножницы,бумага.Хранится матрица  состояний 3x3 1-выйграл - i,-1-проиграл- j,0-ничья- k.
+// Надо завести перечисляемый тип Geustures и написать функцию, которая проверяет кто выиграл.Проверить функции, инизиализировал 2 массива жестов, которые игроки используют в конкретном ходу
+// Rock(1 игрок) Paper(2 игрок) (1 ход)
+// Paper Paper(2 ход)
+//. 
+//. 
+//. 
+// Кто сколько раз победил
+// 
+//          камень ножницы бумага
+// камень       0   1       -1 
+// ножницы      -1  0       1
+// бумага       1   -1      0
+// //не сделал не используем WeekDay
+// 
+
+//enum Geustures { Rock = 'Loose', Paper = 'Win', Scissors = 'Scissors' };
+//
+//int Action(Statick s, Payment p) {
+//    switch (s)
+//    {
+//    case Locked:
+//        if (p == 1) {
+//            std::cout << "\n" << "Оплата прошла, проходите." << "\n";
+//            return Unlocked;
+//        }
+//        else if (p == 2) {
+//            std::cout << "\n" << "Оплатите, прежде чем зайти." << "\n";
+//            return Locked;
+//        }
+//        else {
+//            std::cout << "\n" << "Other" << "\n";
+//        }
+//        break;
+//    case Unlocked:
+//        if (p == 1) {
+//            std::cout << "\n" << "Оплата уже была произведена." << "\n";
+//            return Unlocked;
+//        }
+//        else if (p == 2) {
+//            std::cout << "\n" << "Проходите." << "\n";
+//            return Locked;
+//        }
+//        else {
+//            std::cout << "\n" << "Other" << "\n";
+//        }
+//        break;
+//    default:
+//        std::cout << "\n" << "Other" << "\n";
+//        break;
+//    }
+//}
+
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//
+//    const int SIZE{ 200 };
+//    int Mass[200] = { 0 };
+//    int Matrix[16] = {0,4,5,6, 4,0,1,-1, 5,-1,0,1, 6,1,-1,0};
+//    for (int i{ 0 }; i < 4; i++) {
+//        for (int j{ 0 }; j < 4; j++) {
+//            if (i == 0 && j == 0) {
+//                std::cout << "\t";
+//            }
+//            else if (Matrix[i * 3 + j] == 4) {
+//                std::cout << " камень ";
+//            }
+//            else if (Matrix[i * 3 + j] == 5) {
+//                std::cout << " ножницы ";
+//            }
+//            else if (Matrix[i * 3 + j] == 6) {
+//                std::cout << " бумага ";
+//            }
+//            
+//            std::cout << Matrix[i * 3 + j] << " ";
+//            
+//            }
+//            
+//        std::cout << "\n\n";
+//    }
+//        //          камень ножницы бумага
+//// камень       0   1       -1 
+//// ножницы      -1  0       1
+//// бумага       1   -1      0
+//
+//
+//}
+//Конец задания 4
+// 
+// // Задание 5
+//Написать программу для правильного пароля
+// ВВодиться строка(пароль).Напишите функцию, которая вернёт перечисляемый тип (Ok,HasSpace,TooSmall,NoDigits).
+// Вывести в зависимости от типа ошибок сообщение пользоватееля 
+//. 
+//. 
+//. 
+// Кто сколько раз победил
+// 
+//          камень ножницы бумага
+// камень       0   1       -1 
+// ножницы      -1  0       1
+// бумага       1   -1      0
+// //не сделал не используем WeekDay
+// 
+
+//enum Geustures { Rock = 'Loose', Paper = 'Win', Scissors = 'Scissors' };
+//
+//int Action(Statick s, Payment p) {
+//    switch (s)
+//    {
+//    case Locked:
+//        if (p == 1) {
+//            std::cout << "\n" << "Оплата прошла, проходите." << "\n";
+//            return Unlocked;
+//        }
+//        else if (p == 2) {
+//            std::cout << "\n" << "Оплатите, прежде чем зайти." << "\n";
+//            return Locked;
+//        }
+//        else {
+//            std::cout << "\n" << "Other" << "\n";
+//        }
+//        break;
+//    case Unlocked:
+//        if (p == 1) {
+//            std::cout << "\n" << "Оплата уже была произведена." << "\n";
+//            return Unlocked;
+//        }
+//        else if (p == 2) {
+//            std::cout << "\n" << "Проходите." << "\n";
+//            return Locked;
+//        }
+//        else {
+//            std::cout << "\n" << "Other" << "\n";
+//        }
+//        break;
+//    default:
+//        std::cout << "\n" << "Other"
+
+> Valyantin Bury, [16 дек. 2026 г., 15:45:45]:
+<< "\n";
+//        break;
+//    }
+//}
+
+int main()
+{
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    std::setlocale(LC_ALL, "Russian");
+
+    const int SIZE{ 200 };
+    int Mass[200] = { 0 };
+    int Matrix[16] = { 0,4,5,6, 4,0,1,-1, 5,-1,0,1, 6,1,-1,0 };
+    for (int i{ 0 }; i < 4; i++) {
+        for (int j{ 0 }; j < 4; j++) {
+            if (i == 0 && j == 0) {
+                std::cout << "\t";
+            }
+            else if (Matrix[i * 3 + j] == 4) {
+                std::cout << " камень ";
+            }
+            else if (Matrix[i * 3 + j] == 5) {
+                std::cout << " ножницы ";
+            }
+            else if (Matrix[i * 3 + j] == 6) {
+                std::cout << " бумага ";
+            }
+
+            std::cout << Matrix[i * 3 + j] << " ";
+
+        }
+
+        std::cout << "\n\n";
+    }
+    //          камень ножницы бумага
+// камень       0   1       -1 
+// ножницы      -1  0       1
+// бумага       1   -1      0
+
+
+}
+//Конец задания 5
