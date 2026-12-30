@@ -1,0 +1,58 @@
+#include <iostream>
+#include <cstring>
+#include <clocale>
+#include <windows.h>
+
+enum Direction { Up = 1, Down = 2, Left = 3, Right = 4, Unknown = 0 };
+void Locator(Direction arg,int& x,int& y) {
+    switch (arg)
+    {
+    case Up:
+         ++y;
+        break;
+    case Down:
+         --y;
+        break;
+    case Right:
+         ++x;
+        break;
+    case Left:
+         --x;
+        break;
+    default:
+         break;
+    }
+}
+
+int main()
+{
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    std::setlocale(LC_ALL, "Russian");
+
+    const int SIZE{ 200 };
+    char c_str[SIZE];
+    int x = 0;
+    int y = 0;
+    
+
+    std::cout << "\nВведите Up/Down/Left/Right \n";
+
+    std::cin.getline(c_str, SIZE);
+    
+    Direction direction{Unknown};
+    if (std::strcmp(c_str, "Up") == 0)         direction = Up;
+    else if (std::strcmp(c_str, "Down") == 0)  direction = Down;
+    else if (std::strcmp(c_str, "Left") == 0)  direction = Left;
+    else if (std::strcmp(c_str, "Right") == 0) direction = Right;
+        
+    std::cout << "Было: x: " << x << " y: " << y << '\n';
+
+    if (direction != Unknown) {
+        Locator(direction, x, y);
+        std::cout << "Стало: x: " << x << " y: " << y << '\n';
+    } else {
+        std::cout << "Неизвестное направление!\n";
+    }
+
+}
