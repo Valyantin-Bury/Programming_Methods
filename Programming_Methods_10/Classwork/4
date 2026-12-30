@@ -1,0 +1,25 @@
+#include <iostream>
+#include <bitset>
+
+typedef unsigned int u_int;
+typedef unsigned int u_int32;
+
+void printBitset(std::bitset<32> a, int n) {
+    std::cout << ((a<<(32-n))>>(32-n)) << " ";
+}
+
+
+int main() {
+    u_int b6(0b0000'0001);
+    u_int n{0};
+    
+    std::cout << "Введите число больше 0: ";
+    
+    std::cin >> b6;
+    
+    while (n<1 || n>31) {
+        std::cout << "Введите число для степени числа 2.Число должно быть больше 0 и меньше 31: ";
+        std::cin >> n;
+    }
+    printBitset(b6, n);
+}
