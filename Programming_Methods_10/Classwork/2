@@ -1,0 +1,29 @@
+#include <iostream>
+#include <bitset>
+
+typedef unsigned int u_int;
+typedef unsigned int u_int32;
+
+std::bitset<8> b6;
+
+void printBitset(u_int a) {
+    std::cout << std::bitset<8>(a) << " ";
+    if ((a & 1) == 0) {
+        std::cout << "Even";
+    }
+    else {
+        std::cout << "Odd";
+    }
+};
+
+
+int main()
+{
+    u_int b6;
+    for (int i{ 1 }; i <= 10; i++)
+    {
+        b6 = i;
+        printBitset(b6);
+        std::cout <<"\n";
+    }
+}
