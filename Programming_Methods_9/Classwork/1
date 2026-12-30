@@ -1,0 +1,45 @@
+#include <iostream>
+#include <windows.h>
+#include <cstring>
+#include <clocale>
+enum WeekDay { Monday=1, Tuesday=2, Wednesday=3, Thursday=4, Friday=5, Saturday=6, Sunday=7, Unknown}; 
+
+bool IsWeekend(WeekDay arg) {
+    if (Saturday == arg || Sunday == arg) {
+        std::cout << "\nIt`s weekend \n";
+        return true;
+    }
+    else
+    {
+        std::cout << "\nIt`s not weekend \n";
+        return false;
+    }
+}
+
+int main()
+{
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    std::setlocale(LC_ALL, "Russian");
+    
+    const int SIZE{ 200 };
+    char c_str[SIZE];
+    
+    WeekDay c{Unknown};
+    std::cin.getline(c_str, SIZE);
+    
+    if (std::strcmp(c_str, "Monday") == 0)         c = Monday;
+    else if (std::strcmp(c_str, "Tuesday") == 0)   c = Tuesday;
+    else if (std::strcmp(c_str, "Wednesday") == 0) c = Wednesday;
+    else if (std::strcmp(c_str, "Thursday") == 0)  c = Thursday;
+    else if (std::strcmp(c_str, "Friday") == 0)    c = Friday;
+    else if (std::strcmp(c_str, "Saturday") == 0)  c = Saturday;
+    else if (std::strcmp(c_str, "Sunday") == 0)    c = Sunday;
+
+    if (c != Unknown) {
+        IsWeekend(c);
+    } else {
+        std::cout << "Unknown day\n";
+    }
+
+}  
