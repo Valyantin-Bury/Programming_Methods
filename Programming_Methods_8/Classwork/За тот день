@@ -1,0 +1,601 @@
+> Valyantin Bury, [9 дек. 2026 г., 14:59:42]:
+#include <iostream>
+#include <windows.h>
+
+
+//Задание 1 
+
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//    
+//    const int SIZE{ 200 };
+//    int Mass[200] = {0};
+//    char c_str[SIZE];
+//    int len;
+//    
+//    std::cin.getline(c_str, SIZE);
+//    
+//    int i{ 0 };
+//    while (true) {
+//        len = strlen(c_str);
+//        if (len < 1) {
+//            break;
+//        }
+//        else {
+//            i++;
+//            Mass[i] = len;
+//        }
+//        std::cin.getline(c_str, SIZE);
+//    }
+//    
+//    i = 1;
+//    while (Mass[i] > 0) {
+//        std::cout << "Строка " << i << " имеет длину " << Mass[i] << '\n';
+//        i++;
+//    }
+//}
+
+//Конец задания 1
+
+// //Задание 2
+//Написать программу которая считает количество слов в тексте с заданной длиной слова
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//    const int SIZE{ 200 };
+//    int Mass[200] = { 0 };
+//    char c_str[SIZE];
+//    std::cin.getline(c_str, SIZE);
+//
+//    int len = strlen(c_str);
+//    int counter{ 0 };
+//    int IsNotSpace{ 0 };
+//    
+//
+//    while (true) {
+//        len = strlen(c_str);
+//        if (len < 1) {
+//            break;
+//        }
+//        else {
+//            for (int i{ 0 }; i < len; i++) {
+//                if (IsNotSpace == 1)
+//                    if (std::isspace(static_cast<unsigned char>(c_str[i]))) {
+//                        IsNotSpace = 0;//идёт пробел
+//                        std::cout << "\nБуква: " << c_str[i] << "\n";
+//    
+//                    }
+//                    else
+//                        if (!std::isspace(static_cast<unsigned char>(c_str[i]))) 
+//                            counter++;
+//                        else{
+//                            std::cout << "\nБуква: " << c_str[i] << "\n";
+//                            IsNotSpace = 1;//Идёт слово
+//                        }
+//    
+//            }
+//        }
+//        IsNotSpace = 0;
+//        std::cin.getline(c_str, SIZE);
+//    }  
+//        if (counter != 0)
+//            std::cout << "\nВ данной тексте столько слов: "<<counter;
+//        else
+//            std::cout << "\nТекст не содержит слов";
+//
+//
+//        return 0;
+//}
+//Конец задания 2
+
+//Задание 3 
+// //Две строки из одного слова. Сравнить побуквенно по алфавиту.Написать функцию которая сравнивает эти 2 слова с точки зрения алфавитного порядка 
+// 2 строки по 1 слову
+//"алфавит"
+//"альдегид"
+//Из 2 берём максимальную длину абв < абвг
+//
+int main()
+{
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+    std::setlocale(LC_ALL, "Russian");
+    
+    const int SIZE{ 200 };
+    int Mass[200] = {0};
+    char c_str1[SIZE];
+    char c_str2[SIZE];
+
+    std::cin.getline(c_str1, SIZE);
+    std::cin.getline(c_str2, SIZE);
+
+    int len1 = strlen(c_str1);
+    int len2 = strlen(c_str2);
+
+    for (int i{ 0 }; i < SIZE; i++) {
+        if (len1 = len2) {
+            if ((c_str1[i + 1] && c_str2[i + 1]) == 0) {//если конец то равны
+                std::cout << "\nСтроки равны\n";
+                break;
+            }
+        }
+        else if(c_str1[i+1] != 0 || c_str2[i+1] != 0){//если 1 конец, а другой нет
+            if (c_str1[i] != 0 && c_str2[i] == 0)
+                std::cout << "\n1 cтрока больше 2\n";
+            else if((c_str2[i] != 0 && c_str1[i] == 0))
+                std::cout << "\n2 cтрока больше 1\n";
+            break;
+        }//остальное пропускаем skip pase и тд
+        else if ((c_str1[i] && c_str2[i]) != 0) {//проверка на конец
+            if (c_str1[i] > c_str2[i]) {
+                std::cout << "\n1 cтрока больше 2\n";
+            }
+            else {
+                std::cout << "\n2 cтрока больше 1\n";
+            }
+            break;
+        }
+        std::cout << "\n1 cтрока: " << c_str1[i] << "\n2 cтрока" << c_str2[i];
+    }
+}
+//Конец задания 3
+
+//Задание 4.1
+// Пользователь вводит 3 слова.Написать программу, которая сортирует эти слова в алфавитном порядке, используя функцию из задания 3.
+//Конец задания 4.1
+//Задание
+
+> Valyantin Bury, [9 дек. 2026 г., 14:59:42]:
+4.2
+// Пользователь вводит 3 слова.Написать программу, которая сортирует эти слова в алфавитном порядке, используя функцию из задания 3.
+// используя cstring strcmp
+//Конец задания 4.2
+//Задание 5
+// На вход подаётся 2 строки.1 строкадолжна быть меньше второй строки. Написать и протестировать функцию, которая находит первое вхождение первой строки во второй.((индекс начала подстроки)).Если подстрока не найдена в строке, то функция возвращает -1.
+// Пример 
+// "аб"
+// "фв яап аб ывыв аб"
+//  01234567
+// индекс 7
+//
+//Конец задания 5
+//
+
+> Valyantin Bury, [9 дек. 2026 г., 15:44:37]:
+#include <iostream>
+#include <windows.h>
+
+
+//Задание 1 
+
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//    
+//    const int SIZE{ 200 };
+//    int Mass[200] = {0};
+//    char c_str[SIZE];
+//    int len;
+//    
+//    std::cin.getline(c_str, SIZE);
+//    
+//    int i{ 0 };
+//    while (true) {
+//        len = strlen(c_str);
+//        if (len < 1) {
+//            break;
+//        }
+//        else {
+//            i++;
+//            Mass[i] = len;
+//        }
+//        std::cin.getline(c_str, SIZE);
+//    }
+//    
+//    i = 1;
+//    while (Mass[i] > 0) {
+//        std::cout << "Строка " << i << " имеет длину " << Mass[i] << '\n';
+//        i++;
+//    }
+//}
+
+//Конец задания 1
+
+// //Задание 2
+//Написать программу которая считает количество слов в тексте с заданной длиной слова
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//    const int SIZE{ 200 };
+//    int Mass[200] = { 0 };
+//    char c_str[SIZE];
+//    std::cin.getline(c_str, SIZE);
+//
+//    int len = strlen(c_str);
+//    int counter{ 0 };
+//    int IsNotSpace{ 0 };
+//    
+//
+//    while (true) {
+//        len = strlen(c_str);
+//        if (len < 1) {
+//            break;
+//        }
+//        else {
+//            for (int i{ 0 }; i < len; i++) {
+//                if (IsNotSpace == 1)
+//                    if (std::isspace(static_cast<unsigned char>(c_str[i]))) {
+//                        IsNotSpace = 0;//идёт пробел
+//                        std::cout << "\nБуква: " << c_str[i] << "\n";
+//    
+//                    }
+//                    else
+//                        if (!std::isspace(static_cast<unsigned char>(c_str[i]))) 
+//                            counter++;
+//                        else{
+//                            std::cout << "\nБуква: " << c_str[i] << "\n";
+//                            IsNotSpace = 1;//Идёт слово
+//                        }
+//    
+//            }
+//        }
+//        IsNotSpace = 0;
+//        std::cin.getline(c_str, SIZE);
+//    }  
+//        if (counter != 0)
+//            std::cout << "\nВ данной тексте столько слов: "<<counter;
+//        else
+//            std::cout << "\nТекст не содержит слов";
+//
+//
+//        return 0;
+//}
+//Конец задания 2
+
+//Задание 3 
+// //Две строки из одного слова. Сравнить побуквенно по алфавиту.Написать функцию которая сравнивает эти 2 слова с точки зрения алфавитного порядка 
+// 2 строки по 1 слову
+//"алфавит"
+//"альдегид"
+//Из 2 берём максимальную длину абв < абвг
+//
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//    
+//    const int SIZE{ 200 };
+//    int Mass[200] = {0};
+//    char c_str1[SIZE];
+//    char c_str2[SIZE];
+//
+//    std::cin.getline(c_str1, SIZE);
+//    std::cin.getline(c_str2, SIZE);
+//
+//    int len1 = strlen(c_str1);
+//    int len2 = strlen(c_str2);
+//
+//    for (int i{ 0 }; i < SIZE; i++) {
+//        if (len1 = len2) {
+//            if ((c_str1[i + 1] && c_str2[i + 1]) == 0) {//если конец то равны
+//                std::cout << "\nСтроки равны\n";
+//                break;
+//            }
+//        }
+//        else if(c_str1[i+1] != 0 || c_str2[i+1] != 0){//если 1 конец, а другой нет
+//            if (c_str1[i] != 0 && c_str2[i] == 0)
+//                std::cout << "\n1 cтрока больше 2\n";
+//            else if((c_str2[i] != 0 && c_str1[i] == 0))
+//                std::cout << "\n2 cтрока больше 1\n";
+//            break;
+//        }//остальное пропускаем skip pase и тд
+//        else if ((c_str1[i] && c_str2[i]) != 0) {//проверка на конец
+//            if (c_str1[i] > c_str2[i]) {
+//                std::cout << "\n1 cтрока больше 2\n";
+//            }
+//            else {
+//                std::cout << "\n2 cтрока больше 1\n";
+//            }
+//            break;
+//        }
+//        std::cout << "\n1 cтрока: " << c_str1[i] << "\n2 cтрока" << c_str2[i];
+//    }
+//}
+//Конец задания 3
+
+//Задание 4.1
+// Пользователь вводит 3 слова.Написать программу, которая сортирует эти слова в
+
+> Valyantin Bury, [9 дек. 2026 г., 15:44:37]:
+алфавитном порядке, используя функцию из задания 3.
+//Конец задания 4.1
+//Задание 4.2
+// Пользователь вводит 3 слова.Написать программу, которая сортирует эти слова в алфавитном порядке, используя функцию из задания 3.
+// используя cstring strcmp
+//Конец задания 4.2
+//Задание 5
+// На вход подаётся 2 строки.1 строкадолжна быть меньше второй строки. Написать и протестировать функцию, которая находит первое вхождение первой строки во второй.((индекс начала подстроки)).Если подстрока не найдена в строке, то функция возвращает -1.
+// Пример 
+// "аб"
+// "фв яап аб ывыв аб"
+//  01234567
+// индекс 7
+//
+//Конец задания 5
+//
+
+//Задание 6
+// На вход подаётся строка (состоит только из латинских букв и пробелов )
+// написать фукцию которая считает количество символов.
+int main()
+{
+    const int SIZE{ 200 };
+    int Mass[200] = { 0 };
+    char c_str1[SIZE];
+    char c_str2[SIZE]={'0'};
+
+    int pos{0};
+    std::cin.getline(c_str1, SIZE);
+
+    int len1 = strlen(c_str1);
+    int len2{0};
+    if (len1 > 0) {
+        for (int i{ 0 }; i < len1; i++) {
+            for (int j{ 0 }; j < len2; j++) {
+                if ((c_str2[j] == c_str1[i])) {
+                    pos = 1;
+                    break;
+                }
+            }
+            if (pos == 0 && c_str1[i] != ' ') {
+                c_str2[len2] = c_str1[i];
+                len2 = strlen(c_str2);
+            }
+            else
+                pos = 0;
+        }
+        std::cout << "\nUnick simbols: " << len2;
+    }
+    else {
+        std::cout << "\nUnick simbols: 0";
+    }
+    
+    for (int i{ 0 }; i < len2; i++) {
+        std::cout << "\nUnick simbols: " << c_str2[i];
+    }
+}
+// Задачу можно считать через char a-a=0 b-a=1 и тд
+// а также можно через индексы и номера букв условно [0 0 ... 0] условно если был "a" и "c" то [1 0 1 0...0] 
+//Задание 6
+
+//Задание 7
+//RLE сжатие
+// "abbccc ddfff"
+// "a1b2c3 d2f3"
+//Задание 7
+
+> Valyantin Bury, [9 дек. 2026 г., 15:44:48]:
+#include <iostream>
+#include <windows.h>
+
+
+//Задание 1 
+
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//    
+//    const int SIZE{ 200 };
+//    int Mass[200] = {0};
+//    char c_str[SIZE];
+//    int len;
+//    
+//    std::cin.getline(c_str, SIZE);
+//    
+//    int i{ 0 };
+//    while (true) {
+//        len = strlen(c_str);
+//        if (len < 1) {
+//            break;
+//        }
+//        else {
+//            i++;
+//            Mass[i] = len;
+//        }
+//        std::cin.getline(c_str, SIZE);
+//    }
+//    
+//    i = 1;
+//    while (Mass[i] > 0) {
+//        std::cout << "Строка " << i << " имеет длину " << Mass[i] << '\n';
+//        i++;
+//    }
+//}
+
+//Конец задания 1
+
+// //Задание 2
+//Написать программу которая считает количество слов в тексте с заданной длиной слова
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//    const int SIZE{ 200 };
+//    int Mass[200] = { 0 };
+//    char c_str[SIZE];
+//    std::cin.getline(c_str, SIZE);
+//
+//    int len = strlen(c_str);
+//    int counter{ 0 };
+//    int IsNotSpace{ 0 };
+//    
+//
+//    while (true) {
+//        len = strlen(c_str);
+//        if (len < 1) {
+//            break;
+//        }
+//        else {
+//            for (int i{ 0 }; i < len; i++) {
+//                if (IsNotSpace == 1)
+//                    if (std::isspace(static_cast<unsigned char>(c_str[i]))) {
+//                        IsNotSpace = 0;//идёт пробел
+//                        std::cout << "\nБуква: " << c_str[i] << "\n";
+//    
+//                    }
+//                    else
+//                        if (!std::isspace(static_cast<unsigned char>(c_str[i]))) 
+//                            counter++;
+//                        else{
+//                            std::cout << "\nБуква: " << c_str[i] << "\n";
+//                            IsNotSpace = 1;//Идёт слово
+//                        }
+//    
+//            }
+//        }
+//        IsNotSpace = 0;
+//        std::cin.getline(c_str, SIZE);
+//    }  
+//        if (counter != 0)
+//            std::cout << "\nВ данной тексте столько слов: "<<counter;
+//        else
+//            std::cout << "\nТекст не содержит слов";
+//
+//
+//        return 0;
+//}
+//Конец задания 2
+
+//Задание 3 
+// //Две строки из одного слова. Сравнить побуквенно по алфавиту.Написать функцию которая сравнивает эти 2 слова с точки зрения алфавитного порядка 
+// 2 строки по 1 слову
+//"алфавит"
+//"альдегид"
+//Из 2 берём максимальную длину абв < абвг
+//
+//int main()
+//{
+//    SetConsoleCP(1251);
+//    SetConsoleOutputCP(1251);
+//    std::setlocale(LC_ALL, "Russian");
+//    
+//    const int SIZE{ 200 };
+//    int Mass[200] = {0};
+//    char c_str1[SIZE];
+//    char c_str2[SIZE];
+//
+//    std::cin.getline(c_str1, SIZE);
+//    std::cin.getline(c_str2, SIZE);
+//
+//    int len1 = strlen(c_str1);
+//    int len2 = strlen(c_str2);
+//
+//    for (int i{ 0 }; i < SIZE; i++) {
+//        if (len1 = len2) {
+//            if ((c_str1[i + 1] && c_str2[i + 1]) == 0) {//если конец то равны
+//                std::cout << "\nСтроки равны\n";
+//                break;
+//            }
+//        }
+//        else if(c_str1[i+1] != 0 || c_str2[i+1] != 0){//если 1 конец, а другой нет
+//            if (c_str1[i] != 0 && c_str2[i] == 0)
+//                std::cout << "\n1 cтрока больше 2\n";
+//            else if((c_str2[i] != 0 && c_str1[i] == 0))
+//                std::cout << "\n2 cтрока больше 1\n";
+//            break;
+//        }//остальное пропускаем skip pase и тд
+//        else if ((c_str1[i] && c_str2[i]) != 0) {//проверка на конец
+//            if (c_str1[i] > c_str2[i]) {
+//                std::cout << "\n1 cтрока больше 2\n";
+//            }
+//            else {
+//                std::cout << "\n2 cтрока больше 1\n";
+//            }
+//            break;
+//        }
+//        std::cout << "\n1 cтрока: " << c_str1[i] << "\n2 cтрока" << c_str2[i];
+//    }
+//}
+//Конец задания 3
+
+> Valyantin Bury, [9 дек. 2026 г., 15:44:55]:
+//Задание 4.1
+// Пользователь вводит 3 слова.Написать программу, которая сортирует эти слова в алфавитном порядке, используя функцию из задания 3.
+//Конец задания 4.1
+//Задание 4.2
+// Пользователь вводит 3 слова.Написать программу, которая сортирует эти слова в алфавитном порядке, используя функцию из задания 3.
+// используя cstring strcmp
+//Конец задания 4.2
+//Задание 5
+// На вход подаётся 2 строки.1 строкадолжна быть меньше второй строки. Написать и протестировать функцию, которая находит первое вхождение первой строки во второй.((индекс начала подстроки)).Если подстрока не найдена в строке, то функция возвращает -1.
+// Пример 
+// "аб"
+// "фв яап аб ывыв аб"
+//  01234567
+// индекс 7
+//
+//Конец задания 5
+//
+
+//Задание 6
+// На вход подаётся строка (состоит только из латинских букв и пробелов )
+// написать фукцию которая считает количество символов.
+int main()
+{
+    const int SIZE{ 200 };
+    int Mass[200] = { 0 };
+    char c_str1[SIZE];
+    char c_str2[SIZE]={'0'};
+
+    int pos{0};
+    std::cin.getline(c_str1, SIZE);
+
+    int len1 = strlen(c_str1);
+    int len2{0};
+    if (len1 > 0) {
+        for (int i{ 0 }; i < len1; i++) {
+            for (int j{ 0 }; j < len2; j++) {
+                if ((c_str2[j] == c_str1[i])) {
+                    pos = 1;
+                    break;
+                }
+            }
+            if (pos == 0 && c_str1[i] != ' ') {
+                c_str2[len2] = c_str1[i];
+                len2 = strlen(c_str2);
+            }
+            else
+                pos = 0;
+        }
+        std::cout << "\nUnick simbols: " << len2;
+    }
+    else {
+        std::cout << "\nUnick simbols: 0";
+    }
+    
+    for (int i{ 0 }; i < len2; i++) {
+        std::cout << "\nUnick simbols: " << c_str2[i];
+    }
+}
+// Задачу можно считать через char a-a=0 b-a=1 и тд
+// а также можно через индексы и номера букв условно [0 0 ... 0] условно если был "a" и "c" то [1 0 1 0...0] 
+//Задание 6
+
+//Задание 7
+//RLE сжатие
+// "abbccc ddfff"
+// "a1b2c3 d2f3"
+//Задание 7
