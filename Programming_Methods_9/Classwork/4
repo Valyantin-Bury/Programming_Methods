@@ -1,0 +1,75 @@
+#include <iostream>
+#include <clocale>
+#include <cstring>
+#include <windows.h>
+
+enum Payment { Unpaid=0, Paid };
+enum Statick { Unlocked=0,Locked };
+
+Statick Action(Statick s, Payment p) {
+   switch (s)
+   {
+   case Locked:
+       if (p==Paid) {
+           std::cout << "\n" << "Оплата прошла, проходите." << "\n";
+           return Unlocked;
+       }
+       else if (p==Unpaid) {
+           std::cout << "\n" << "Оплатите, прежде чем зайти." << "\n";
+           return Locked;
+       }
+       else {
+           std::cout << "\n" << "Other" << "\n";
+       }
+       break;
+   case Unlocked:
+       if (p==Paid) {
+           std::cout << "\n" << "Оплата уже была произведена." << "\n";
+           return Unlocked;
+       }
+       else if (p==Unpaid) {
+           std::cout << "\n" << "Проходите." << "\n";
+           return Locked;
+       }
+       else {
+           std::cout << "\n" << "Other" << "\n";
+       }
+       break;
+   default:
+       std::cout << "\n" << "Other" << "\n";
+       break;
+   }
+    return Locked;
+}
+
+int main()
+{
+   SetConsoleCP(1251);
+   SetConsoleOutputCP(1251);
+   std::setlocale(LC_ALL, "Russian");
+
+   const int SIZE{ 200 };
+   char c_str[SIZE]; 
+       
+   
+    std::cout << "Введите Paid или Unpaid\n\n";
+    std::cin.getline(c_str, SIZE);
+
+    Payment payment{Unpaid};
+
+    if (std::strcmp(c_str, "Paid") == 0)         payment = Paid;
+    else if (std::strcmp(c_str, "Unpaid") == 0)  payment = Unpaid;
+
+    
+    std::cout << "Введите Locked или Unlocked\n\n";
+    std::cin.getline(c_str, SIZE);
+    
+    Statick statick{Locked};
+    
+    if (std::strcmp(c_str, "Locked") == 0)         statick = Locked;
+    else if (std::strcmp(c_str, "Unlocked") == 0)  statick = Unlocked;
+
+
+   statick = Action(statick, payment);
+
+}
